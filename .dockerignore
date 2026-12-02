@@ -1,0 +1,15 @@
+.git
+**/node_modules
+**/.pnpm-store
+**/.turbo
+**/dist
+**/dist-profiling
+**/.bundled-runtime
+**/.DS_Store
+**/.env
+**/.env.*
+**/.npmrc
+**/.bb
+**/.bb-dev
+Dockerfile
+compose.yaml

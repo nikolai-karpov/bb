@@ -1,0 +1,30 @@
+services:
+  bb-instance:
+    image: bb-local
+    build:
+      context: .
+      platforms: [linux/amd64]
+    platform: linux/amd64
+    container_name: bb-instance
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    ports:
+      - "127.0.0.1:38886:38886"
+    volumes:
+      - bb-data:/Users/nik/.bb
+      - bb-gh:/Users/nik/.config/gh
+      - bb-qwen:/Users/nik/.qwen
+      - bb-npm-cache:/Users/nik/.npm
+      - /Users/nik/.codex:/Users/nik/.codex
+      - /Users/nik/projects:/Users/nik/projects
+
+volumes:
+  bb-data:
+    name: bb-data
+  bb-gh:
+    name: bb-gh
+  bb-qwen:
+    name: bb-qwen
+  bb-npm-cache:
+    name: bb-npm-cache
